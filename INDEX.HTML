@@ -1,10 +1,33 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Haji Salman Memon | Stock Market</title>
+
+<title>Trade With Munaf | Trading Education</title>
+<meta name="description" content="Trade With Munaf - Stock Market Learning, Technical Analysis and Trading Education.">
+
+<!-- META PIXEL CODE -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+
+fbq('init', '2532699377257309');
+fbq('track', 'PageView');
+fbq('track', 'ViewContent');
+</script>
+
+<noscript>
+<img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2532699377257309&ev=PageView&noscript=1"/>
+</noscript>
+<!-- END META PIXEL -->
 
 <style>
 * {
@@ -14,259 +37,313 @@
 }
 
 body {
+  background: #080b12;
+  color: #ffffff;
   font-family: Arial, sans-serif;
-  background: linear-gradient(135deg,#07111f,#142b46);
-  color: white;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+  line-height: 1.6;
 }
 
 .container {
-  width: 100%;
-  max-width: 500px;
-  background: #101e31;
-  border: 1px solid #34465c;
-  border-radius: 22px;
-  padding: 30px 22px;
+  width: 90%;
+  max-width: 1050px;
+  margin: auto;
+}
+
+header {
+  padding: 25px 10px;
   text-align: center;
-  box-shadow: 0 15px 45px #0008;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #e9bd58;
+  border-bottom: 1px solid #ffffff15;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 15px 55px;
 }
 
 .tag {
-  color: #ffc64d;
+  color: #e9bd58;
+  letter-spacing: 3px;
+  font-size: 12px;
   font-weight: bold;
-  letter-spacing: 2px;
 }
 
 .profile {
-  width: 145px;
-  height: 145px;
+  width: 140px;
+  height: 140px;
   border-radius: 50%;
-  border: 4px solid #f6b93b;
+  overflow: hidden;
+  margin: 25px auto;
+  border: 3px solid #e9bd58;
+  box-shadow: 0 0 35px #e9bd5835;
+  background: #151a25;
+}
+
+.profile img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  margin: 22px auto;
   display: block;
-  background: #263b55;
-}
-
-.upload {
-  display: inline-block;
-  padding: 10px 15px;
-  border: 1px solid #f6b93b;
-  border-radius: 9px;
-  cursor: pointer;
-  color: #ffc64d;
-}
-
-#photoInput {
-  display: none;
 }
 
 h1 {
-  font-size: 29px;
-  margin: 20px 0 10px;
+  font-size: clamp(32px, 6vw, 52px);
+  line-height: 1.2;
+  margin: 15px 0;
+  letter-spacing: 1px;
+}
+
+.gold {
+  color: #e9bd58;
 }
 
 .subtitle {
-  color: #b6c5d8;
-  margin-bottom: 24px;
+  color: #c5c8d0;
+  font-size: 19px;
+  margin: 15px 0;
 }
 
-.join {
-  display: block;
-  padding: 16px;
-  background: #19c58c;
-  color: #071b17;
-  font-weight: bold;
-  font-size: 17px;
+.description {
+  max-width: 650px;
+  margin: 15px auto 30px;
+  color: #aeb4c2;
+}
+
+.btn {
+  display: inline-block;
+  background: linear-gradient(135deg,#f6d47d,#d5a73f);
+  color: #10131a;
   text-decoration: none;
-  border-radius: 12px;
-  margin-bottom: 22px;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: .3s;
 }
 
-.join:hover {
-  background: #43e5ae;
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #e9bd5840;
 }
 
-.features {
-  list-style: none;
-  text-align: left;
+section {
+  padding: 45px 0;
 }
 
-.features li {
-  background: #1b2c42;
-  padding: 14px;
-  border-radius: 9px;
-  margin: 10px 0;
-  color: #e5edf7;
+.section-title {
+  text-align: center;
+  margin-bottom: 30px;
 }
 
-.features span {
-  color: #ffc64d;
-  margin-right: 8px;
+.section-title h2 {
+  font-size: 30px;
+}
+
+.section-title p {
+  color: #aeb4c2;
+  margin-top: 8px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.card {
+  background: linear-gradient(145deg,#171d2b,#10141e);
+  border: 1px solid #e9bd5830;
+  padding: 28px 22px;
+  border-radius: 14px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #e9bd58;
+}
+
+.card .icon {
+  font-size: 32px;
+}
+
+.card h3 {
+  color: #e9bd58;
+  margin: 12px 0;
+}
+
+.card p {
+  color: #aeb4c2;
+  font-size: 14px;
+}
+
+.community {
+  text-align: center;
+  padding: 45px 20px;
+  background: linear-gradient(145deg,#171d2b,#10141e);
+  border: 1px solid #e9bd5830;
+  border-radius: 16px;
+  margin: 35px 0;
+}
+
+.community p {
+  color: #aeb4c2;
+  margin: 15px 0 25px;
 }
 
 .disclaimer {
-  color: #91a2b8;
+  color: #89909e;
   font-size: 12px;
-  margin-top: 20px;
+  padding: 25px 0;
+  border-top: 1px solid #ffffff20;
 }
 
-.stats {
-  display: flex;
-  justify-content: space-around;
-  margin-top: 22px;
-  border-top: 1px solid #34465c;
-  padding-top: 18px;
-  font-size: 11px;
-  color: #aebbd0;
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  color: #89909e;
+  font-size: 13px;
 }
 
-.stats strong {
-  display: block;
-  font-size: 17px;
-  color: white;
-  margin-bottom: 5px;
+@media(max-width:650px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 40px;
+  }
+
+  .profile {
+    width: 120px;
+    height: 120px;
+  }
+
+  .section-title h2 {
+    font-size: 25px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<header>
+TRADE WITH <span class="gold">MUNAF</span>
+</header>
 
-  <div class="tag">📈 STOCK MARKET LEARNING</div>
+<main class="container">
 
-  <img src="photo.png" id="profile" class="profile"
-       alt="Profile Photo">
+<div class="hero">
 
-  <label for="photoInput" class="upload">
-    📷 Upload Your Photo
-  </label>
+<div class="tag">WELCOME TO OUR TRADING COMMUNITY</div>
 
-  <input type="file" id="photoInput" accept="image/*">
+<div class="profile">
+<img src="./logo.png" alt="Trade With Munaf">
+</div>
 
-  <h1>HAJI SALMAN MEMON</h1>
+<h1>TRADE WITH <span class="gold">MUNAF</span></h1>
 
-  <p class="subtitle">
-    📊 Stock Market Learning Community
-  </p>
+<p class="subtitle">
+Learn • Analyse • Trade • Grow
+</p>
 
-  <!-- Replace with your Telegram group link -->
-  <a href="https://telegram.me/" target="_blank"
-     class="join" id="telegram">
-    🚀 JOIN OUR TELEGRAM GROUP
-  </a>
+<p class="description">
+Welcome to Trade With Munaf. Explore stock market
+education, technical analysis, market insights and
+trading knowledge. Learn step by step and understand
+the market with confidence.
+</p>
 
-  <ul class="features">
-    <li><span>🔥</span> Stock Market Learning</li>
-    <li><span>🎯</span> Educational Sessions</li>
-    <li><span>📘</span> Learn Trading Concepts</li>
-    <li><span>🚀</span> Join Our Community</li>
-  </ul>
-
-  <p class="disclaimer">
-    For educational purposes only. Not financial advice.
-  </p>
-
-  <div class="stats">
-    <div>
-      <strong id="views">0</strong>
-      Page Views
-    </div>
-    <div>
-      <strong id="clicks">0</strong>
-      Telegram Clicks
-    </div>
-    <div>
-      <strong id="visitors">0</strong>
-      Visits
-    </div>
-  </div>
-
-  <p class="disclaimer">
-    Demo tracking: counts are stored in this browser only.
-  </p>
+<a class="btn telegram-track"
+href="https://t.me/+Au3S1ePx-4xhZDBl"
+target="_blank" rel="noopener">
+✈ JOIN FREE TELEGRAM
+</a>
 
 </div>
 
+<section>
+
+<div class="section-title">
+<h2>WHAT YOU'LL <span class="gold">LEARN</span></h2>
+<p>Build Your Trading Knowledge</p>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">📊</div>
+<h3>Market Analysis</h3>
+<p>
+Understand market trends, price movements,
+market structure and important levels.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">📈</div>
+<h3>Technical Analysis</h3>
+<p>
+Learn chart patterns, indicators, support,
+resistance and technical concepts.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">🎯</div>
+<h3>Trading Education</h3>
+<p>
+Improve your trading knowledge through
+educational content and market updates.
+</p>
+</div>
+
+</div>
+</section>
+
+<div class="community">
+
+<h2>JOIN OUR <span class="gold">COMMUNITY</span></h2>
+
+<p>
+Get access to trading education and
+stock market learning updates.
+</p>
+
+<a class="btn telegram-track"
+href="https://t.me/+Au3S1ePx-4xhZDBl"
+target="_blank" rel="noopener">
+JOIN OUR TELEGRAM CHANNEL
+</a>
+
+</div>
+
+<div class="disclaimer">
+<strong>DISCLAIMER:</strong>
+This website is for educational and informational
+purposes only. Stock market investments involve
+market risks. No profit or return is guaranteed.
+Please make informed decisions.
+</div>
+
+<footer>
+© 2026 TRADE WITH MUNAF | ALL RIGHTS RESERVED
+</footer>
+
+</main>
+
 <script>
-// PHOTO UPLOAD AND PREVIEW
-
-const photoInput = document.getElementById("photoInput");
-const profile = document.getElementById("profile");
-
-const savedPhoto = localStorage.getItem("profilePhoto");
-
-if (savedPhoto) {
-  profile.src = savedPhoto;
-}
-
-photoInput.addEventListener("change", function() {
-  const file = this.files[0];
-
-  if (!file) return;
-
-  if (!file.type.startsWith("image/")) {
-    alert("Please select an image!");
-    return;
-  }
-
-  if (file.size > 4 * 1024 * 1024) {
-    alert("Image must be under 4 MB!");
-    return;
-  }
-
-  const reader = new FileReader();
-
-  reader.onload = function() {
-    profile.src = reader.result;
-    localStorage.setItem("profilePhoto", reader.result);
-  };
-
-  reader.readAsDataURL(file);
+document.querySelectorAll('.telegram-track').forEach(function(button) {
+  button.addEventListener('click', function() {
+    if (typeof fbq === 'function') {
+      fbq('trackCustom', 'TelegramJoinClick');
+    }
+  });
 });
-
-
-// BASIC TRACKING
-
-function getCount(key) {
-  return Number(localStorage.getItem(key) || 0);
-}
-
-function setCount(key, value) {
-  localStorage.setItem(key, value);
-}
-
-setCount("pageViews", getCount("pageViews") + 1);
-
-if (!sessionStorage.getItem("visited")) {
-  setCount("visitors", getCount("visitors") + 1);
-  sessionStorage.setItem("visited", "yes");
-}
-
-document.getElementById("telegram")
-.addEventListener("click", function() {
-  setCount("telegramClicks",
-    getCount("telegramClicks") + 1);
-  showStats();
-});
-
-function showStats() {
-  document.getElementById("views").innerText =
-    getCount("pageViews");
-
-  document.getElementById("clicks").innerText =
-    getCount("telegramClicks");
-
-  document.getElementById("visitors").innerText =
-    getCount("visitors");
-}
-
-showStats();
 </script>
 
 </body>
