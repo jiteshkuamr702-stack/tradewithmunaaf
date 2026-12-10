@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haji Salman Memon | Stock Market</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#07111f,#142b46);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  background: #101e31;
+  border: 1px solid #34465c;
+  border-radius: 22px;
+  padding: 30px 22px;
+  text-align: center;
+  box-shadow: 0 15px 45px #0008;
+}
+
+.tag {
+  color: #ffc64d;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.profile {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  border: 4px solid #f6b93b;
+  object-fit: cover;
+  margin: 22px auto;
+  display: block;
+  background: #263b55;
+}
+
+.upload {
+  display: inline-block;
+  padding: 10px 15px;
+  border: 1px solid #f6b93b;
+  border-radius: 9px;
+  cursor: pointer;
+  color: #ffc64d;
+}
+
+#photoInput {
+  display: none;
+}
+
+h1 {
+  font-size: 29px;
+  margin: 20px 0 10px;
+}
+
+.subtitle {
+  color: #b6c5d8;
+  margin-bottom: 24px;
+}
+
+.join {
+  display: block;
+  padding: 16px;
+  background: #19c58c;
+  color: #071b17;
+  font-weight: bold;
+  font-size: 17px;
+  text-decoration: none;
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+
+.join:hover {
+  background: #43e5ae;
+}
+
+.features {
+  list-style: none;
+  text-align: left;
+}
+
+.features li {
+  background: #1b2c42;
+  padding: 14px;
+  border-radius: 9px;
+  margin: 10px 0;
+  color: #e5edf7;
+}
+
+.features span {
+  color: #ffc64d;
+  margin-right: 8px;
+}
+
+.disclaimer {
+  color: #91a2b8;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 22px;
+  border-top: 1px solid #34465c;
+  padding-top: 18px;
+  font-size: 11px;
+  color: #aebbd0;
+}
+
+.stats strong {
+  display: block;
+  font-size: 17px;
+  color: white;
+  margin-bottom: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="tag">📈 STOCK MARKET LEARNING</div>
+
+  <img src="photo.png" id="profile" class="profile"
+       alt="Profile Photo">
+
+  <label for="photoInput" class="upload">
+    📷 Upload Your Photo
+  </label>
+
+  <input type="file" id="photoInput" accept="image/*">
+
+  <h1>HAJI SALMAN MEMON</h1>
+
+  <p class="subtitle">
+    📊 Stock Market Learning Community
+  </p>
+
+  <!-- Replace with your Telegram group link -->
+  <a href="https://telegram.me/" target="_blank"
+     class="join" id="telegram">
+    🚀 JOIN OUR TELEGRAM GROUP
+  </a>
+
+  <ul class="features">
+    <li><span>🔥</span> Stock Market Learning</li>
+    <li><span>🎯</span> Educational Sessions</li>
+    <li><span>📘</span> Learn Trading Concepts</li>
+    <li><span>🚀</span> Join Our Community</li>
+  </ul>
+
+  <p class="disclaimer">
+    For educational purposes only. Not financial advice.
+  </p>
+
+  <div class="stats">
+    <div>
+      <strong id="views">0</strong>
+      Page Views
+    </div>
+    <div>
+      <strong id="clicks">0</strong>
+      Telegram Clicks
+    </div>
+    <div>
+      <strong id="visitors">0</strong>
+      Visits
+    </div>
+  </div>
+
+  <p class="disclaimer">
+    Demo tracking: counts are stored in this browser only.
+  </p>
+
+</div>
+
+<script>
+// PHOTO UPLOAD AND PREVIEW
+
+const photoInput = document.getElementById("photoInput");
+const profile = document.getElementById("profile");
+
+const savedPhoto = localStorage.getItem("profilePhoto");
+
+if (savedPhoto) {
+  profile.src = savedPhoto;
+}
+
+photoInput.addEventListener("change", function() {
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image!");
+    return;
+  }
+
+  if (file.size > 4 * 1024 * 1024) {
+    alert("Image must be under 4 MB!");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function() {
+    profile.src = reader.result;
+    localStorage.setItem("profilePhoto", reader.result);
+  };
+
+  reader.readAsDataURL(file);
+});
+
+
+// BASIC TRACKING
+
+function getCount(key) {
+  return Number(localStorage.getItem(key) || 0);
+}
+
+function setCount(key, value) {
+  localStorage.setItem(key, value);
+}
+
+setCount("pageViews", getCount("pageViews") + 1);
+
+if (!sessionStorage.getItem("visited")) {
+  setCount("visitors", getCount("visitors") + 1);
+  sessionStorage.setItem("visited", "yes");
+}
+
+document.getElementById("telegram")
+.addEventListener("click", function() {
+  setCount("telegramClicks",
+    getCount("telegramClicks") + 1);
+  showStats();
+});
+
+function showStats() {
+  document.getElementById("views").innerText =
+    getCount("pageViews");
+
+  document.getElementById("clicks").innerText =
+    getCount("telegramClicks");
+
+  document.getElementById("visitors").innerText =
+    getCount("visitors");
+}
+
+showStats();
+</script>
+
+</body>
+</html>
